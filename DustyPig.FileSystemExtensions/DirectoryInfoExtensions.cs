@@ -98,7 +98,7 @@ public static class DirectoryInfoExtensions
 
 
     /// <summary>
-    /// Tries to delete this instance of a <see cref="DirectoryInfoEx"/>, specifying whether to delete subdirectories and files.
+    /// Tries to delete this instance of a <see cref="DirectoryInfo"/>, specifying whether to delete subdirectories and files.
     /// </summary>
     /// <param name="recursive">true to delete this directory, its sub directories, and all files; otherwise, false</param>
     /// <returns>Whether the operation succeeded</returns>
@@ -326,7 +326,6 @@ public static class DirectoryInfoExtensions
         {
             var relPath = file.GetRelativePath(directoryInfo);
             var destFile = destDir.ChildFile(relPath);
-            file.Directory?.Create();
             file.CopyTo(destFile, overwriteFiles);
         }
     }

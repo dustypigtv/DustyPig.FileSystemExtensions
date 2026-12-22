@@ -127,9 +127,9 @@ public static class FileInfoExtensions
     /// </summary>
     /// <param name="contents">The lines to append to the file.</param>
     /// <param name="encoding">The character encoding to use. Defaults to UTF8</param>
-    /// <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="System.Threading.CancellationToken.None" />.</param>
+    /// <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="CancellationToken.None" />.</param>
     /// <returns><see cref="Task"/></returns>
-    /// <remarks>This method stores in the task it returns all non-usage exceptions that the method's synchronous counterpart can throw. If an exception is stored into the returned task, that exception will be thrown when the task is awaited. Usage exceptions, such as <see cref="T:System.ArgumentException" />, are still thrown synchronously. For the stored exceptions, see the exceptions thrown by <see cref="System.IO.File.AppendAllLines(System.String,System.Collections.Generic.IEnumerable{System.String})" />.</remarks>
+    /// <remarks>This method stores in the task it returns all non-usage exceptions that the method's synchronous counterpart can throw. If an exception is stored into the returned task, that exception will be thrown when the task is awaited. Usage exceptions, such as <see cref="T:System.ArgumentException" />, are still thrown synchronously. For the stored exceptions, see the exceptions thrown by <see cref="File.AppendAllLines(System.String,System.Collections.Generic.IEnumerable{System.String})" />.</remarks>
     /// <exception cref="ArgumentNullException"><see cref="FileSystemInfo.FullName"/> is null.</exception>
     /// <exception cref="ArgumentException"><see cref="FileSystemInfo.FullName"/> is empty.</exception>
     /// <exception cref="PathTooLongException">The specified path, file name, or both exceed the system-defined maximum length.</exception>
@@ -141,7 +141,7 @@ public static class FileInfoExtensions
     /// <exception cref="UnauthorizedAccessException">The caller does not have the required permission.</exception>
     /// <exception cref="UnauthorizedAccessException">This operation is not supported on the current platform.</exception>
     /// <exception cref="NotSupportedException"><see cref="FileSystemInfo.FullName"/> is in an invalid format.</exception>
-    /// <exception cref="System.OperationCanceledException">The cancellation token was canceled. This exception is stored into the returned task.</exception>
+    /// <exception cref="OperationCanceledException">The cancellation token was canceled. This exception is stored into the returned task.</exception>
     public static Task AppendAllLinesAsync(this FileInfo fileInfo, IEnumerable<string> contents, Encoding? encoding = null, CancellationToken cancellationToken = default)
     {
         fileInfo.Directory?.Create();
@@ -175,7 +175,7 @@ public static class FileInfoExtensions
     /// </summary>
     /// <param name="contents">The string to append to the file.</param>
     /// <param name="encoding">The character encoding to use. Default is UTF8</param>
-    /// <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="System.Threading.CancellationToken.None" />.</param>
+    /// <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="CancellationToken.None" />.</param>
     /// <returns>A task that represents the asynchronous append operation.</returns>
     /// <exception cref="ArgumentNullException"><see cref="FileSystemInfo.FullName"/> is null.</exception>
     /// <exception cref="ArgumentException"><see cref="FileSystemInfo.FullName"/> is empty.</exception>
@@ -188,7 +188,7 @@ public static class FileInfoExtensions
     /// <exception cref="UnauthorizedAccessException">The caller does not have the required permission.</exception>
     /// <exception cref="UnauthorizedAccessException">This operation is not supported on the current platform.</exception>
     /// <exception cref="NotSupportedException"><see cref="FileSystemInfo.FullName"/> is in an invalid format.</exception>
-    /// <exception cref="System.OperationCanceledException">The cancellation token was canceled. This exception is stored into the returned task.</exception>
+    /// <exception cref="OperationCanceledException">The cancellation token was canceled. This exception is stored into the returned task.</exception>
     public static Task AppendAllTextAsync(this FileInfo fileInfo, string? contents, Encoding? encoding = null, CancellationToken cancellationToken = default)
     {
         fileInfo.Directory?.Create();
@@ -303,9 +303,9 @@ public static class FileInfoExtensions
     /// <summary>
     /// Initializes a new instance of the <see cref="Microsoft.Win32.SafeHandles.SafeFileHandle" /> class with the creation mode, read/write and sharing permission, the access other SafeFileHandles can have to the same file, additional file options and the allocation size
     /// </summary>
-    /// <param name="mode">One of the enumeration values that determines how to open or create the file. The default value is <see cref="System.IO.FileMode.Open" /></param>
-    /// <param name="access">A bitwise combination of the enumeration values that determines how the file can be accessed. The default value is <see cref="System.IO.FileAccess.Read" /></param>
-    /// <param name="share">A bitwise combination of the enumeration values that determines how the file will be shared by processes. The default value is <see cref="System.IO.FileShare.Read" /></param>
+    /// <param name="mode">One of the enumeration values that determines how to open or create the file. The default value is <see cref="FileMode.Open" /></param>
+    /// <param name="access">A bitwise combination of the enumeration values that determines how the file can be accessed. The default value is <see cref="FileAccess.Read" /></param>
+    /// <param name="share">A bitwise combination of the enumeration values that determines how the file will be shared by processes. The default value is <see cref="FileShare.Read" /></param>
     /// <param name="options">An object that describes optional <see cref="Microsoft.Win32.SafeHandles.SafeFileHandle" /> parameters to use.</param>
     /// <param name="preallocationSize">The initial allocation size in bytes for the file. A positive value is effective only when a regular file is being created, overwritten, or replaced.
     /// Negative values are not allowed. In other cases (including the default 0 value), it's ignored.</param>
@@ -317,15 +317,15 @@ public static class FileInfoExtensions
     /// <exception cref="NotSupportedException"><see cref="FileSystemInfo.FullName"/> refers to a non-file device, such as <c>CON:</c>, <c>COM1:</c>, <c>LPT1:</c>, etc. in a non-NTFS environment.</exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="preallocationSize" /> is negative. 
     /// -or- <paramref name="mode" />, <paramref name="access" />, or <paramref name="share" /> contain an invalid value.</exception>
-    /// <exception cref="FileNotFoundException">The file cannot be found, such as when <paramref name="mode" /> is <see cref="System.IO.FileMode.Truncate" /> or <see cref="System.IO.FileMode.Open" />, and the file specified by <see cref="FileSystemInfo.FullName"/> does not exist. The file must already exist in these modes.</exception>
-    /// <exception cref="System.IO.IOException">An I/O error, such as specifying <see cref="System.IO.FileMode.CreateNew" /> when the file specified by <see cref="FileSystemInfo.FullName"/> already exists, occurr
+    /// <exception cref="FileNotFoundException">The file cannot be found, such as when <paramref name="mode" /> is <see cref="FileMode.Truncate" /> or <see cref="FileMode.Open" />, and the file specified by <see cref="FileSystemInfo.FullName"/> does not exist. The file must already exist in these modes.</exception>
+    /// <exception cref="IOException">An I/O error, such as specifying <see cref="FileMode.CreateNew" /> when the file specified by <see cref="FileSystemInfo.FullName"/> already exists, occurr
     ///  -or- The disk was full (when <paramref name="preallocationSize" /> was provided and <see cref="FileSystemInfo.FullName"/> was pointing to a regular file).
     ///  -or- The file was too large (when <paramref name="preallocationSize" /> was provided and <see cref="FileSystemInfo.FullName"/> was pointing to a regular file).</exception>
     ///  <exception cref="System.Security.SecurityException">The caller does not have the required permission.</exception>
-    ///  <exception cref="System.IO.DirectoryNotFoundException">The specified path is invalid, such as being on an unmapped drive.</exception>
-    ///  <exception cref="System.UnauthorizedAccessException">The <paramref name="access" /> requested is not permitted by the operating system for the specified <see cref="FileSystemInfo.FullName"/>, such as when <paramref name="access" />  is <see cref="System.IO.FileAccess.Write" /> or <see cref="System.IO.FileAccess.ReadWrite" /> and the file or directory is set for read-only access.
-    /// -or- <see cref="System.IO.FileOptions.Encrypted" /> is specified for <paramref name="options" />, but file encryption is not supported on the current platform.</exception>
-    /// <exception cref="System.IO.PathTooLongException">The specified path, file name, or both exceed the system-defined maximum length.</exception>
+    ///  <exception cref="DirectoryNotFoundException">The specified path is invalid, such as being on an unmapped drive.</exception>
+    ///  <exception cref="UnauthorizedAccessException">The <paramref name="access" /> requested is not permitted by the operating system for the specified <see cref="FileSystemInfo.FullName"/>, such as when <paramref name="access" />  is <see cref="FileAccess.Write" /> or <see cref="FileAccess.ReadWrite" /> and the file or directory is set for read-only access.
+    /// -or- <see cref="FileOptions.Encrypted" /> is specified for <paramref name="options" />, but file encryption is not supported on the current platform.</exception>
+    /// <exception cref="PathTooLongException">The specified path, file name, or both exceed the system-defined maximum length.</exception>
     public static Microsoft.Win32.SafeHandles.SafeFileHandle OpenHandle(this FileInfo fileInfo, FileMode mode = FileMode.Open, FileAccess access = FileAccess.Read, FileShare share = FileShare.Read, FileOptions options = FileOptions.None, long preallocationSize = 0)
     {
 
@@ -338,11 +338,11 @@ public static class FileInfoExtensions
     /// Opens a binary file, reads the contents of the file into a byte array, and then closes the file.
     /// </summary>
     /// <returns>A byte array containing the contents of the file.</returns>
-    /// <exception cref="System.ArgumentNullException"> <see cref="FileSystemInfo.FullName"/> is <see langword="null" />.</exception>
-    /// <exception cref="System.IO.PathTooLongException">The specified path, file name, or both exceed the system-defined maximum length. </exception>
-    /// <exception cref="System.IO.DirectoryNotFoundException">The specified path is invalid (for example, it is on an unmapped drive).</exception>
-    /// <exception cref="System.IO.IOException">An I/O error occurred while opening the file.</exception>
-    /// <exception cref="System.UnauthorizedAccessException">This operation is not supported on the current platform.
+    /// <exception cref="ArgumentNullException"> <see cref="FileSystemInfo.FullName"/> is <see langword="null" />.</exception>
+    /// <exception cref="PathTooLongException">The specified path, file name, or both exceed the system-defined maximum length. </exception>
+    /// <exception cref="DirectoryNotFoundException">The specified path is invalid (for example, it is on an unmapped drive).</exception>
+    /// <exception cref="IOException">An I/O error occurred while opening the file.</exception>
+    /// <exception cref="UnauthorizedAccessException">This operation is not supported on the current platform.
     /// 
     /// -or-
     /// 
@@ -351,8 +351,8 @@ public static class FileInfoExtensions
     /// -or-
     /// 
     /// The caller does not have the required permission.</exception>
-    /// <exception cref="System.IO.FileNotFoundException">The file specified in <see cref="FileSystemInfo.FullName"/> was not found.</exception>
-    /// <exception cref="System.NotSupportedException"><see cref="FileSystemInfo.FullName"/> is in an invalid format.</exception>
+    /// <exception cref="FileNotFoundException">The file specified in <see cref="FileSystemInfo.FullName"/> was not found.</exception>
+    /// <exception cref="NotSupportedException"><see cref="FileSystemInfo.FullName"/> is in an invalid format.</exception>
     /// <exception cref="System.Security.SecurityException">The caller does not have the required permission.</exception>
     public static byte[] ReadAllBytes(this FileInfo fileInfo) => File.ReadAllBytes(fileInfo.FullName);
 
@@ -370,11 +370,11 @@ public static class FileInfoExtensions
     /// </summary>
     /// <param name="encoding">The encoding applied to the contents of the file.</param>
     /// <returns>A string array containing all lines of the file.</returns>
-    /// <exception cref="System.ArgumentNullException"><see cref="FileSystemInfo.FullName"/> is <see langword="null" />.</exception>
-    /// <exception cref="System.IO.PathTooLongException">The specified path, file name, or both exceed the system-defined maximum length. </exception>
-    /// <exception cref="System.IO.DirectoryNotFoundException">The specified path is invalid (for example, it is on an unmapped drive).</exception>
-    /// <exception cref="System.IO.IOException">An I/O error occurred while opening the file.</exception>
-    /// <exception cref="System.UnauthorizedAccessException">This operation is not supported on the current platform.
+    /// <exception cref="ArgumentNullException"><see cref="FileSystemInfo.FullName"/> is <see langword="null" />.</exception>
+    /// <exception cref="PathTooLongException">The specified path, file name, or both exceed the system-defined maximum length. </exception>
+    /// <exception cref="DirectoryNotFoundException">The specified path is invalid (for example, it is on an unmapped drive).</exception>
+    /// <exception cref="IOException">An I/O error occurred while opening the file.</exception>
+    /// <exception cref="UnauthorizedAccessException">This operation is not supported on the current platform.
     /// 
     /// -or-
     /// 
@@ -383,8 +383,8 @@ public static class FileInfoExtensions
     /// -or-
     /// 
     /// The caller does not have the required permission.</exception>
-    /// <exception cref="System.IO.FileNotFoundException">The file specified in <see cref="FileSystemInfo.FullName"/> was not found.</exception>
-    /// <exception cref="System.NotSupportedException"><see cref="FileSystemInfo.FullName"/> is in an invalid format.</exception>
+    /// <exception cref="FileNotFoundException">The file specified in <see cref="FileSystemInfo.FullName"/> was not found.</exception>
+    /// <exception cref="NotSupportedException"><see cref="FileSystemInfo.FullName"/> is in an invalid format.</exception>
     /// <exception cref="System.Security.SecurityException">The caller does not have the required permission.</exception>
     public static string[] ReadAllLines(this FileInfo fileInfo, Encoding? encoding = null) => File.ReadAllLines(fileInfo.FullName, encoding ?? DEFAULT_ENCODING);
 
@@ -572,6 +572,9 @@ public static class FileInfoExtensions
 
     public static void CopyTo(this FileInfo fileInfo, FileInfo dest, bool overwrite)
     {
+        if (fileInfo.FullName == dest.FullName)
+            return;
+
         dest.Directory?.Create();
         fileInfo.CopyTo(dest.FullName, overwrite);
         dest.Refresh();
@@ -579,6 +582,9 @@ public static class FileInfoExtensions
 
     public static void MoveTo(this FileInfo fileInfo, FileInfo dest, bool overwrite)
     {
+        if (fileInfo.FullName == dest.FullName)
+            return;
+
         dest.Directory?.Create();
         fileInfo.MoveTo(dest.FullName, overwrite);
         dest.Refresh();
@@ -683,6 +689,9 @@ public static class FileInfoExtensions
 
     public static async Task CopyToAsync(this FileInfo fileInfo, FileInfo destFile, IProgress<AsyncCopyProgress>? progress = null, bool overwrite = false, CancellationToken cancellationToken = default)
     {
+        if (fileInfo.FullName == destFile.FullName)
+            return;
+
         bool deleteOnFail = false;
         try
         {
