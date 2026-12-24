@@ -33,6 +33,7 @@ public static class FileInfoExtensions
     {
         fileInfo.Directory?.Create();
         File.AppendAllBytes(fileInfo.FullName, bytes);
+        fileInfo.Refresh();
     }
 
     /// <summary>
@@ -46,10 +47,11 @@ public static class FileInfoExtensions
     /// <exception cref="ArgumentNullException"><paramref name="bytes"/> is null.</exception>
     /// <exception cref="ArgumentException"><see cref="FileSystemInfo.FullName"/> is empty.</exception>
     /// <exception cref="OperationCanceledException">The cancellation token was canceled. This exception is stored into the returned task.</exception>
-    public static Task AppendAllBytesAsync(this FileInfo fileInfo, byte[] bytes, CancellationToken cancellationToken = default)
+    public static async Task AppendAllBytesAsync(this FileInfo fileInfo, byte[] bytes, CancellationToken cancellationToken = default)
     {
         fileInfo.Directory?.Create();
-        return File.AppendAllBytesAsync(fileInfo.FullName, bytes, cancellationToken);
+        await File.AppendAllBytesAsync(fileInfo.FullName, bytes, cancellationToken).ConfigureAwait(false);
+        fileInfo.Refresh();
     }
 
 
@@ -73,6 +75,7 @@ public static class FileInfoExtensions
     {
         fileInfo.Directory?.Create();
         File.AppendAllBytes(fileInfo.FullName, bytes);
+        fileInfo.Refresh();
     }
 
     /// <summary>
@@ -94,10 +97,11 @@ public static class FileInfoExtensions
     /// <exception cref="UnauthorizedAccessException">This operation is not supported on the current platform.</exception>
     /// <exception cref="NotSupportedException"><see cref="FileSystemInfo.FullName"/> is in an invalid format.</exception>
     /// <exception cref="OperationCanceledException">The cancellation token was canceled. This exception is stored into the returned task.</exception>
-    public static Task AppendAllBytesAsync(this FileInfo fileInfo, ReadOnlyMemory<byte> bytes, CancellationToken cancellationToken = default)
+    public static async Task AppendAllBytesAsync(this FileInfo fileInfo, ReadOnlyMemory<byte> bytes, CancellationToken cancellationToken = default)
     {
         fileInfo.Directory?.Create();
-        return File.AppendAllBytesAsync(fileInfo.FullName, bytes, cancellationToken);
+        await File.AppendAllBytesAsync(fileInfo.FullName, bytes, cancellationToken).ConfigureAwait(false);
+        fileInfo.Refresh();
     }
 
     /// <summary>
@@ -120,6 +124,7 @@ public static class FileInfoExtensions
     {
         fileInfo.Directory?.Create();
         File.AppendAllLines(fileInfo.FullName, contents, encoding ?? DEFAULT_ENCODING);
+        fileInfo.Refresh();
     }
 
     /// <summary>
@@ -142,10 +147,11 @@ public static class FileInfoExtensions
     /// <exception cref="UnauthorizedAccessException">This operation is not supported on the current platform.</exception>
     /// <exception cref="NotSupportedException"><see cref="FileSystemInfo.FullName"/> is in an invalid format.</exception>
     /// <exception cref="OperationCanceledException">The cancellation token was canceled. This exception is stored into the returned task.</exception>
-    public static Task AppendAllLinesAsync(this FileInfo fileInfo, IEnumerable<string> contents, Encoding? encoding = null, CancellationToken cancellationToken = default)
+    public static async Task AppendAllLinesAsync(this FileInfo fileInfo, IEnumerable<string> contents, Encoding? encoding = null, CancellationToken cancellationToken = default)
     {
         fileInfo.Directory?.Create();
-        return File.AppendAllLinesAsync(fileInfo.FullName, contents, encoding ?? DEFAULT_ENCODING, cancellationToken);
+        await File.AppendAllLinesAsync(fileInfo.FullName, contents, encoding ?? DEFAULT_ENCODING, cancellationToken).ConfigureAwait(false);
+        fileInfo.Refresh();
     }
 
     /// <summary>
@@ -168,6 +174,7 @@ public static class FileInfoExtensions
     {
         fileInfo.Directory?.Create();
         File.AppendAllText(fileInfo.FullName, contents, encoding ?? DEFAULT_ENCODING);
+        fileInfo.Refresh();
     }
 
     /// <summary>
@@ -189,10 +196,11 @@ public static class FileInfoExtensions
     /// <exception cref="UnauthorizedAccessException">This operation is not supported on the current platform.</exception>
     /// <exception cref="NotSupportedException"><see cref="FileSystemInfo.FullName"/> is in an invalid format.</exception>
     /// <exception cref="OperationCanceledException">The cancellation token was canceled. This exception is stored into the returned task.</exception>
-    public static Task AppendAllTextAsync(this FileInfo fileInfo, string? contents, Encoding? encoding = null, CancellationToken cancellationToken = default)
+    public static async Task AppendAllTextAsync(this FileInfo fileInfo, string? contents, Encoding? encoding = null, CancellationToken cancellationToken = default)
     {
         fileInfo.Directory?.Create();
-        return File.AppendAllTextAsync(fileInfo.FullName, contents, encoding ?? DEFAULT_ENCODING, cancellationToken);
+        await File.AppendAllTextAsync(fileInfo.FullName, contents, encoding ?? DEFAULT_ENCODING, cancellationToken).ConfigureAwait(false);
+        fileInfo.Refresh();
     }
 
     /// <summary>
@@ -221,6 +229,7 @@ public static class FileInfoExtensions
     {
         fileInfo.Directory?.Create();
         File.AppendAllText(fileInfo.FullName, contents, encoding ?? DEFAULT_ENCODING);
+        fileInfo.Refresh();
     }
 
     /// <summary>
@@ -242,10 +251,11 @@ public static class FileInfoExtensions
     /// <exception cref="UnauthorizedAccessException">This operation is not supported on the current platform.</exception>
     /// <exception cref="NotSupportedException"><see cref="FileSystemInfo.FullName"/> is in an invalid format.</exception>
     /// <exception cref="OperationCanceledException">The cancellation token was canceled. This exception is stored into the returned task.</exception>
-    public static Task AppendAllTextAsync(this FileInfo fileInfo, ReadOnlyMemory<char> contents, Encoding? encoding = null, CancellationToken cancellationToken = default)
+    public static async Task AppendAllTextAsync(this FileInfo fileInfo, ReadOnlyMemory<char> contents, Encoding? encoding = null, CancellationToken cancellationToken = default)
     {
         fileInfo.Directory?.Create();
-        return File.AppendAllTextAsync(fileInfo.FullName, contents, encoding ?? DEFAULT_ENCODING, cancellationToken);
+        await File.AppendAllTextAsync(fileInfo.FullName, contents, encoding ?? DEFAULT_ENCODING, cancellationToken).ConfigureAwait(false);
+        fileInfo.Refresh();
     }
 
     /// <summary>
@@ -411,60 +421,70 @@ public static class FileInfoExtensions
     {
         fileInfo.Directory?.Create();
         File.WriteAllBytes(fileInfo.FullName, bytes);
+        fileInfo.Refresh();
     }
 
-    public static Task WriteAllBytesAsync(this FileInfo fileInfo, byte[] bytes, CancellationToken cancellationToken = default)
+    public static async Task WriteAllBytesAsync(this FileInfo fileInfo, byte[] bytes, CancellationToken cancellationToken = default)
     {
         fileInfo.Directory?.Create();
-        return File.WriteAllBytesAsync(fileInfo.FullName, bytes, cancellationToken);
+        await File.WriteAllBytesAsync(fileInfo.FullName, bytes, cancellationToken).ConfigureAwait(false);
+        fileInfo.Refresh();
     }
 
     public static void WriteAllBytes(this FileInfo fileInfo, ReadOnlySpan<byte> bytes)
     {
         fileInfo.Directory?.Create();
         File.WriteAllBytes(fileInfo.FullName, bytes);
+        fileInfo.Refresh();
     }
 
-    public static Task WriteAllBytes(this FileInfo fileInfo, ReadOnlyMemory<byte> bytes, CancellationToken cancellationToken = default)
+    public static async Task WriteAllBytes(this FileInfo fileInfo, ReadOnlyMemory<byte> bytes, CancellationToken cancellationToken = default)
     {
         fileInfo.Directory?.Create();
-        return File.WriteAllBytesAsync(fileInfo.FullName, bytes, cancellationToken);
+        await File.WriteAllBytesAsync(fileInfo.FullName, bytes, cancellationToken).ConfigureAwait(false);
+        fileInfo.Refresh();
     }
 
     public static void WriteAllLines(this FileInfo fileInfo, IEnumerable<string> contents, Encoding? encoding = null)
     {
         fileInfo.Directory?.Create();
         File.WriteAllLines(fileInfo.FullName, contents, encoding ?? DEFAULT_ENCODING);
+        fileInfo.Refresh();
     }
 
-    public static Task WriteAllLinesAsync(this FileInfo fileInfo, IEnumerable<string> contents, Encoding? encoding = null, CancellationToken cancellationToken = default)
+    public static async Task WriteAllLinesAsync(this FileInfo fileInfo, IEnumerable<string> contents, Encoding? encoding = null, CancellationToken cancellationToken = default)
     {
         fileInfo.Directory?.Create();
-        return File.WriteAllLinesAsync(fileInfo.FullName, contents, encoding ?? DEFAULT_ENCODING, cancellationToken);
+        await File.WriteAllLinesAsync(fileInfo.FullName, contents, encoding ?? DEFAULT_ENCODING, cancellationToken).ConfigureAwait(false);
+        fileInfo.Refresh();
     }
 
     public static void WriteAllText(this FileInfo fileInfo, string? contents, Encoding? encoding = null)
     {
         fileInfo.Directory?.Create();
         File.WriteAllText(fileInfo.FullName, contents, encoding ?? DEFAULT_ENCODING);
+        fileInfo.Refresh();
     }
 
     public static void WriteAllText(this FileInfo fileInfo, ReadOnlySpan<char> contents, Encoding? encoding = null)
     {
         fileInfo.Directory?.Create();
         File.WriteAllText(fileInfo.FullName, contents, encoding ?? DEFAULT_ENCODING);
+        fileInfo.Refresh();
     }
 
-    public static Task WriteAllTextAsync(this FileInfo fileInfo, ReadOnlyMemory<char> contents, Encoding? encoding = null, CancellationToken cancellationToken = default)
+    public static async Task WriteAllTextAsync(this FileInfo fileInfo, ReadOnlyMemory<char> contents, Encoding? encoding = null, CancellationToken cancellationToken = default)
     {
         fileInfo.Directory?.Create();
-        return File.WriteAllTextAsync(fileInfo.FullName, contents, encoding ?? DEFAULT_ENCODING, cancellationToken);
+        await File.WriteAllTextAsync(fileInfo.FullName, contents, encoding ?? DEFAULT_ENCODING, cancellationToken).ConfigureAwait(false);
+        fileInfo.Refresh();
     }
 
-    public static Task WriteAllTextAsync(this FileInfo fileInfo, string? contents, Encoding? encoding = null, CancellationToken cancellationToken = default)
+    public static async Task WriteAllTextAsync(this FileInfo fileInfo, string? contents, Encoding? encoding = null, CancellationToken cancellationToken = default)
     {
         fileInfo.Directory?.Create();
-        return File.WriteAllTextAsync(fileInfo.FullName, contents, encoding ?? DEFAULT_ENCODING, cancellationToken);
+        await File.WriteAllTextAsync(fileInfo.FullName, contents, encoding ?? DEFAULT_ENCODING, cancellationToken).ConfigureAwait(false);
+        fileInfo.Refresh();
     }
 
 
@@ -485,16 +505,22 @@ public static class FileInfoExtensions
     public static void WriteJson(this FileInfo fileInfo, object value, JsonSerializerOptions? options = null)
     {
         fileInfo.Directory?.Create();
-        using var stream = File.Create(fileInfo.FullName);
-        JsonSerializer.Serialize(stream, value, options ?? DEFAULT_SERIALIZER_OPTIONS);
+        using (var stream = File.Create(fileInfo.FullName))
+        {
+            JsonSerializer.Serialize(stream, value, options ?? DEFAULT_SERIALIZER_OPTIONS);
+        }
+        fileInfo.Refresh();
     }
 
 
     public static async Task WriteJsonAsync(this FileInfo fileInfo, object value, JsonSerializerOptions? options = null, CancellationToken cancellationToken = default)
     {
         fileInfo.Directory?.Create();
-        await using var stream = File.Create(fileInfo.FullName);
-        await JsonSerializer.SerializeAsync(stream, value, options ?? DEFAULT_SERIALIZER_OPTIONS, cancellationToken).ConfigureAwait(false);
+        await using (var stream = File.Create(fileInfo.FullName))
+        {
+            await JsonSerializer.SerializeAsync(stream, value, options ?? DEFAULT_SERIALIZER_OPTIONS, cancellationToken).ConfigureAwait(false);
+        }
+        fileInfo.Refresh();
     }
 
 
@@ -502,6 +528,7 @@ public static class FileInfoExtensions
     {
         fileInfo.Directory?.Create();
         new FileStream(fileInfo.FullName, FileMode.Create).Dispose();
+        fileInfo.Refresh();
     }
 
 
@@ -520,6 +547,7 @@ public static class FileInfoExtensions
         fileInfo.CreationTime = dt.Value;
         fileInfo.LastWriteTime = dt.Value;
         fileInfo.LastAccessTime = dt.Value;
+        fileInfo.Refresh();
     }
 
 
